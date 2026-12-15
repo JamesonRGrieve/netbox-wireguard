@@ -76,12 +76,8 @@ class WireGuardPeerForm(NetBoxModelForm):
 class WireGuardTunnelFilterForm(NetBoxModelFilterSetForm):
     model = WireGuardTunnel
     device_id = DynamicModelMultipleChoiceField(queryset=all_of(Device), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(
-        queryset=all_of(VirtualMachine), required=False, label="VM"
-    )
-    vpn_tunnel_id = DynamicModelMultipleChoiceField(
-        queryset=all_of(Tunnel), required=False, label="Native tunnel"
-    )
+    virtual_machine_id = DynamicModelMultipleChoiceField(queryset=all_of(VirtualMachine), required=False, label="VM")
+    vpn_tunnel_id = DynamicModelMultipleChoiceField(queryset=all_of(Tunnel), required=False, label="Native tunnel")
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(WireGuardTunnel)
 
