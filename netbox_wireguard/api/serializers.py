@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from dcim.api.serializers import DeviceSerializer
 from virtualization.api.serializers import VirtualMachineSerializer
+from vpn.api.serializers import TunnelSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 from ..models import WireGuardPeer, WireGuardTunnel
@@ -10,6 +11,7 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wireguard-api:wireguardtunnel-detail")
     device = DeviceSerializer(nested=True, required=False, allow_null=True)
     virtual_machine = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
+    vpn_tunnel = TunnelSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = WireGuardTunnel
@@ -17,6 +19,7 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
             "id",
             "url",
             "display",
+            "vpn_tunnel",
             "device",
             "virtual_machine",
             "name",

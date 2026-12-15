@@ -5,15 +5,17 @@ from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from utilities.forms.fields import DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField
 from utilities.forms.rendering import FieldSet
 from virtualization.models import VirtualMachine
+from vpn.models import Tunnel
 from .models import WireGuardPeer, WireGuardTunnel
 
 
 class WireGuardTunnelForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all(), required=False)
     virtual_machine = DynamicModelChoiceField(queryset=VirtualMachine.objects.all(), required=False)
+    vpn_tunnel = DynamicModelChoiceField(queryset=Tunnel.objects.all(), required=False, label="Native tunnel")
 
     fieldsets = (
-        FieldSet("device", "virtual_machine", "name", "enabled", name="Tunnel"),
+        FieldSet("vpn_tunnel", "device", "virtual_machine", "name", "enabled", name="Tunnel"),
         FieldSet("listen_port", "address", "mtu", "dns", name="Interface"),
         FieldSet("assign_interface", "interface_name", "wg_instance", name="Interface assignment"),
         FieldSet("public_key", name="Key (non-secret)"),
@@ -23,6 +25,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
     class Meta:
         model = WireGuardTunnel
         fields = [
+            "vpn_tunnel",
             "device",
             "virtual_machine",
             "name",
@@ -74,6 +77,9 @@ class WireGuardTunnelFilterForm(NetBoxModelFilterSetForm):
     device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     virtual_machine_id = DynamicModelMultipleChoiceField(
         queryset=VirtualMachine.objects.all(), required=False, label="VM"
+    )
+    vpn_tunnel_id = DynamicModelMultipleChoiceField(
+        queryset=Tunnel.objects.all(), required=False, label="Native tunnel"
     )
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(WireGuardTunnel)

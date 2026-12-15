@@ -11,6 +11,9 @@ from django.db import models
 from django.db.models import Q
 from django.urls import reverse
 from netbox.models import NetBoxModel
+from vpn.choices import TunnelEncapsulationChoices
+
+WIREGUARD = TunnelEncapsulationChoices.ENCAP_WIREGUARD
 
 
 class WireGuardTunnel(NetBoxModel):
@@ -19,7 +22,21 @@ class WireGuardTunnel(NetBoxModel):
 
     Holds the non-secret tunnel shape: listen port, interface CIDR, the tunnel's own
     public key, MTU, resolvers. The private key lives in OpenBao, NOT here.
+
+    N6 (card 593): it is the WireGuard extension of a native ``vpn.Tunnel`` (``vpn_tunnel``,
+    encapsulation ``wireguard``). The link is optional until prod's rows are moved onto native
+    tunnels and the readers follow; then ``name``, ``description`` and ``enabled`` give way to the
+    tunnel's own name, description and status.
     """
+
+    vpn_tunnel = models.OneToOneField(
+        "vpn.Tunnel",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="wireguard",
+        help_text="The native NetBox tunnel this extends (N6); its encapsulation must be WireGuard.",
+    )
 
     device = models.ForeignKey(
         "dcim.Device", on_delete=models.CASCADE, null=True, blank=True, related_name="wg_tunnels"
@@ -84,10 +101,12 @@ class WireGuardTunnel(NetBoxModel):
         """The tunnel's host — the device or the VM, whichever is set."""
         return self.device or self.virtual_machine
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
             raise ValidationError("Set exactly one of device or virtual_machine as the host.")
+        if self.vpn_tunnel is not None and self.vpn_tunnel.encapsulation != WIREGUARD:
+            raise ValidationError({"vpn_tunnel": "The native tunnel's encapsulation must be WireGuard."})
         if self.assign_interface:
             missing = [f for f in ("interface_name", "wg_instance") if not getattr(self, f) and getattr(self, f) != 0]
             if missing:

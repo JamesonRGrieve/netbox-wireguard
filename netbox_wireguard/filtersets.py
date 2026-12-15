@@ -4,6 +4,7 @@ from dcim.models import Device
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from virtualization.models import VirtualMachine
+from vpn.models import Tunnel
 from .models import WireGuardPeer, WireGuardTunnel
 
 
@@ -32,6 +33,11 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
         to_field_name="name",
         queryset=VirtualMachine.objects.all(),
         label="VM (name)",
+    )
+    vpn_tunnel_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="vpn_tunnel",
+        queryset=Tunnel.objects.all(),
+        label="Native tunnel (ID)",
     )
 
     class Meta:

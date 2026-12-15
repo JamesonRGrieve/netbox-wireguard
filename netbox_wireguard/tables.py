@@ -7,6 +7,7 @@ from .models import WireGuardPeer, WireGuardTunnel
 class WireGuardTunnelTable(NetBoxTable):
     device = tables.Column(linkify=True)
     virtual_machine = tables.Column(linkify=True)
+    vpn_tunnel = tables.Column(linkify=True)
     name = tables.Column(linkify=True)
     enabled = columns.BooleanColumn()
     assign_interface = columns.BooleanColumn()
@@ -19,6 +20,7 @@ class WireGuardTunnelTable(NetBoxTable):
             "id",
             "device",
             "virtual_machine",
+            "vpn_tunnel",
             "name",
             "listen_port",
             "address",

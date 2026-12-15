@@ -7,6 +7,8 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 from utilities.testing import create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
+from vpn.choices import TunnelEncapsulationChoices
+from vpn.models import Tunnel
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
 
@@ -220,3 +222,25 @@ class WireGuardPeerModelTest(TestCase):
         self.assertEqual(self.tunnel.peers.count(), 1)
         self.tunnel.delete()
         self.assertEqual(WireGuardPeer.objects.count(), 0)
+
+
+class NativeTunnelLinkTest(TestCase):
+    """N6: a WireGuard tunnel extends a native vpn.Tunnel whose encapsulation is WireGuard."""
+
+    def test_link_round_trips_and_cascades(self) -> None:
+        native = Tunnel.objects.create(name="wg-n6", encapsulation=TunnelEncapsulationChoices.ENCAP_WIREGUARD)
+        wg = WireGuardTunnel(device=create_test_device("wg-n6-host"), name="wg0", vpn_tunnel=native)
+        wg.full_clean()
+        wg.save()
+        self.assertEqual(Tunnel.objects.get(pk=native.pk).wireguard, wg)
+        native.delete()
+        self.assertFalse(WireGuardTunnel.objects.filter(pk=wg.pk).exists())
+
+    def test_other_encapsulation_is_rejected(self) -> None:
+        native = Tunnel.objects.create(name="gre-n6", encapsulation=TunnelEncapsulationChoices.ENCAP_GRE)
+        wg = WireGuardTunnel(device=create_test_device("gre-n6-host"), name="wg0", vpn_tunnel=native)
+        with self.assertRaises(ValidationError):
+            wg.full_clean()
+
+    def test_link_is_optional(self) -> None:
+        WireGuardTunnel(device=create_test_device("wg-n6-solo"), name="wg0").full_clean()

@@ -75,7 +75,10 @@ never its value.
 | `graphql/` | GraphQL types (optional) |
 
 ### Model — the non-secret WireGuard SoT
-- **`WireGuardTunnel`**: host = exactly one of `device` FK / `virtual_machine` FK
+- **`WireGuardTunnel`**: `vpn_tunnel` (N6, card 593: optional one-to-one, CASCADE, to the native `vpn.Tunnel` it
+  extends, `related_name="wireguard"`; `clean()` requires WireGuard encapsulation; filter `vpn_tunnel_id`; migration
+  0005. Once prod's rows are linked and the readers follow, `name`/`description`/`enabled` give way to the tunnel's) +
+  host = exactly one of `device` FK / `virtual_machine` FK
   (`clean()` + check constraint `netbox_wireguard_tunnel_one_host`; `host` property) +
   `name` + `listen_port` + `address` (interface CIDR, may be blank) + `public_key`
   (non-secret) + `mtu` + `dns` + `description` + `enabled` + interface assignment
