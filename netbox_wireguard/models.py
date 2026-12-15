@@ -6,6 +6,8 @@ non-secret WireGuard field is a real column → a zero-loss SoT for the intended
 which the ansible-tofu reconcilers read back 1:1.
 """
 
+from typing import Any
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
@@ -105,7 +107,8 @@ class WireGuardTunnel(NetBoxModel):
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
             raise ValidationError("Set exactly one of device or virtual_machine as the host.")
-        if self.vpn_tunnel is not None and self.vpn_tunnel.encapsulation != WIREGUARD:
+        tunnel: Any = getattr(self, "vpn_tunnel", None)
+        if tunnel is not None and tunnel.encapsulation != WIREGUARD:
             raise ValidationError({"vpn_tunnel": "The native tunnel's encapsulation must be WireGuard."})
         if self.assign_interface:
             missing = [f for f in ("interface_name", "wg_instance") if not getattr(self, f) and getattr(self, f) != 0]

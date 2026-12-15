@@ -3,6 +3,7 @@ import django_filters
 from dcim.models import Device
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
+from netbox_services.orm import all_of
 from virtualization.models import VirtualMachine
 from vpn.models import Tunnel
 from .models import WireGuardPeer, WireGuardTunnel
@@ -14,29 +15,29 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
     # `<fk>_id` (by PK) + `<fk>` (by natural key).
     device_id = django_filters.ModelMultipleChoiceFilter(
         field_name="device",
-        queryset=Device.objects.all(),
+        queryset=all_of(Device),
         label="Device (ID)",
     )
     device = django_filters.ModelMultipleChoiceFilter(
         field_name="device__name",
         to_field_name="name",
-        queryset=Device.objects.all(),
+        queryset=all_of(Device),
         label="Device (name)",
     )
     virtual_machine_id = django_filters.ModelMultipleChoiceFilter(
         field_name="virtual_machine",
-        queryset=VirtualMachine.objects.all(),
+        queryset=all_of(VirtualMachine),
         label="VM (ID)",
     )
     virtual_machine = django_filters.ModelMultipleChoiceFilter(
         field_name="virtual_machine__name",
         to_field_name="name",
-        queryset=VirtualMachine.objects.all(),
+        queryset=all_of(VirtualMachine),
         label="VM (name)",
     )
     vpn_tunnel_id = django_filters.ModelMultipleChoiceFilter(
         field_name="vpn_tunnel",
-        queryset=Tunnel.objects.all(),
+        queryset=all_of(Tunnel),
         label="Native tunnel (ID)",
     )
 
@@ -68,13 +69,13 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
 class WireGuardPeerFilterSet(NetBoxModelFilterSet):
     tunnel_id = django_filters.ModelMultipleChoiceFilter(
         field_name="tunnel",
-        queryset=WireGuardTunnel.objects.all(),
+        queryset=all_of(WireGuardTunnel),
         label="Tunnel (ID)",
     )
     tunnel = django_filters.ModelMultipleChoiceFilter(
         field_name="tunnel__name",
         to_field_name="name",
-        queryset=WireGuardTunnel.objects.all(),
+        queryset=all_of(WireGuardTunnel),
         label="Tunnel (name)",
     )
 

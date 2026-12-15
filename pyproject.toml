@@ -9,6 +9,7 @@ version = "0.2.0"
 description = "Native NetBox source of truth for WireGuard tunnels and peers (non-secret topology)"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["netbox-services"]
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Jameson" }]
 keywords = ["netbox", "netbox-plugin", "wireguard", "vpn", "opnsense", "pfsense"]

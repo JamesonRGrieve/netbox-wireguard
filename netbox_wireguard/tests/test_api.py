@@ -4,6 +4,7 @@
 Endpoints are mounted at /api/plugins/wireguard/tunnels/ and /api/plugins/wireguard/peers/.
 """
 
+from netbox_services.orm import manager
 from utilities.testing import APIViewTestCases, create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
@@ -31,7 +32,7 @@ class WireGuardTunnelAPITest(*_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("fw1")
-        WireGuardTunnel.objects.bulk_create(
+        manager(WireGuardTunnel).bulk_create(
             [
                 WireGuardTunnel(device=device, name="tun_wg0", listen_port=51820, address="172.20.20.254/24"),
                 WireGuardTunnel(device=device, name="tun_wg1", listen_port=51821),
@@ -62,12 +63,12 @@ class WireGuardVMTunnelAPITest(*_CRUD):
 
     @classmethod
     def setUpTestData(cls):
-        cluster_type = ClusterType.objects.create(name="ct1", slug="ct1")
-        vm = VirtualMachine.objects.create(
+        cluster_type = manager(ClusterType).create(name="ct1", slug="ct1")
+        vm = manager(VirtualMachine).create(
             name="vm1",
-            cluster=Cluster.objects.create(name="cluster1", type=cluster_type),
+            cluster=manager(Cluster).create(name="cluster1", type=cluster_type),
         )
-        WireGuardTunnel.objects.bulk_create(
+        manager(WireGuardTunnel).bulk_create(
             [
                 WireGuardTunnel(virtual_machine=vm, name="wg-airvpn1", address="10.150.0.2/32"),
                 WireGuardTunnel(virtual_machine=vm, name="wg-airvpn2"),
@@ -90,13 +91,13 @@ class WireGuardPeerAPITest(*_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("fw1")
-        tunnel = WireGuardTunnel.objects.create(
+        tunnel = manager(WireGuardTunnel).create(
             device=device,
             name="tun_wg0",
             listen_port=51820,
             address="172.20.20.254/24",
         )
-        WireGuardPeer.objects.bulk_create(
+        manager(WireGuardPeer).bulk_create(
             [
                 WireGuardPeer(
                     tunnel=tunnel,

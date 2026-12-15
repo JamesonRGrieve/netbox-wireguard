@@ -66,7 +66,7 @@ never its value.
 
 | File | Responsibility |
 |------|----------------|
-| `__init__.py` | `PluginConfig` — name `netbox_wireguard`, `base_url='wireguard'`, min/max NetBox version |
+| `__init__.py` | `PluginConfig` — name `netbox_wireguard`, `base_url='wireguard'`, min/max NetBox version, `required_plugins = ("netbox_services",)` (typed ORM access through `netbox_services.orm` in forms, filtersets and tests; card 593) |
 | `models.py` | `WireGuardTunnel`, `WireGuardPeer` — the non-secret WireGuard topology |
 | `migrations/` | schema migrations — hand-authored (NetBox disables `makemigrations` in prod); verify with `makemigrations --check --dry-run` on a dev NetBox |
 | `api/serializers.py`, `api/views.py`, `api/urls.py` | REST API (`NetBoxModelViewSet`) — endpoints at `/api/plugins/wireguard/tunnels/` and `/api/plugins/wireguard/peers/` |
