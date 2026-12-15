@@ -15,9 +15,24 @@ class WireGuardTunnelTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = WireGuardTunnel
         fields = (
-            "pk", "id", "device", "virtual_machine", "name", "listen_port", "address", "public_key", "mtu", "dns",
-            "enabled", "assign_interface", "interface_name", "wg_instance",
-            "description", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "device",
+            "virtual_machine",
+            "name",
+            "listen_port",
+            "address",
+            "public_key",
+            "mtu",
+            "dns",
+            "enabled",
+            "assign_interface",
+            "interface_name",
+            "wg_instance",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = ("device", "virtual_machine", "name", "listen_port", "address", "enabled")
 
@@ -32,10 +47,29 @@ class WireGuardPeerTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = WireGuardPeer
         fields = (
-            "pk", "id", "tunnel", "name", "public_key", "endpoint", "endpoint_port",
-            "allowed_ips", "persistent_keepalive", "has_preshared_key", "failover_priority", "enabled",
-            "description", "tags", "created", "last_updated",
+            "pk",
+            "id",
+            "tunnel",
+            "name",
+            "public_key",
+            "endpoint",
+            "endpoint_port",
+            "allowed_ips",
+            "persistent_keepalive",
+            "has_preshared_key",
+            "failover_priority",
+            "enabled",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
         )
         default_columns = (
-            "tunnel", "name", "endpoint", "allowed_ips", "has_preshared_key", "failover_priority", "enabled",
+            "tunnel",
+            "name",
+            "endpoint",
+            "allowed_ips",
+            "has_preshared_key",
+            "failover_priority",
+            "enabled",
         )

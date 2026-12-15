@@ -14,10 +14,26 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
     class Meta:
         model = WireGuardTunnel
         fields = [
-            "id", "url", "display", "device", "virtual_machine", "name", "listen_port", "address",
-            "public_key", "mtu", "dns", "description", "enabled",
-            "assign_interface", "interface_name", "wg_instance",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "virtual_machine",
+            "name",
+            "listen_port",
+            "address",
+            "public_key",
+            "mtu",
+            "dns",
+            "description",
+            "enabled",
+            "assign_interface",
+            "interface_name",
+            "wg_instance",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "virtual_machine", "name"]
 
@@ -29,9 +45,23 @@ class WireGuardPeerSerializer(NetBoxModelSerializer):
     class Meta:
         model = WireGuardPeer
         fields = [
-            "id", "url", "display", "tunnel", "name", "public_key", "endpoint",
-            "endpoint_port", "allowed_ips", "persistent_keepalive", "has_preshared_key",
-            "failover_priority", "description", "enabled",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "tunnel",
+            "name",
+            "public_key",
+            "endpoint",
+            "endpoint_port",
+            "allowed_ips",
+            "persistent_keepalive",
+            "has_preshared_key",
+            "failover_priority",
+            "description",
+            "enabled",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "tunnel", "name"]

@@ -12,53 +12,85 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
     # Meta.fields, so `?device_id=` would be silently ignored. NetBox convention is
     # `<fk>_id` (by PK) + `<fk>` (by natural key).
     device_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="device", queryset=Device.objects.all(), label="Device (ID)",
+        field_name="device",
+        queryset=Device.objects.all(),
+        label="Device (ID)",
     )
     device = django_filters.ModelMultipleChoiceFilter(
-        field_name="device__name", to_field_name="name", queryset=Device.objects.all(),
+        field_name="device__name",
+        to_field_name="name",
+        queryset=Device.objects.all(),
         label="Device (name)",
     )
     virtual_machine_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="virtual_machine", queryset=VirtualMachine.objects.all(), label="VM (ID)",
+        field_name="virtual_machine",
+        queryset=VirtualMachine.objects.all(),
+        label="VM (ID)",
     )
     virtual_machine = django_filters.ModelMultipleChoiceFilter(
-        field_name="virtual_machine__name", to_field_name="name",
-        queryset=VirtualMachine.objects.all(), label="VM (name)",
+        field_name="virtual_machine__name",
+        to_field_name="name",
+        queryset=VirtualMachine.objects.all(),
+        label="VM (name)",
     )
 
     class Meta:
         model = WireGuardTunnel
         fields = [
-            "id", "name", "listen_port", "address", "public_key", "mtu", "dns", "enabled",
-            "assign_interface", "interface_name", "wg_instance",
+            "id",
+            "name",
+            "listen_port",
+            "address",
+            "public_key",
+            "mtu",
+            "dns",
+            "enabled",
+            "assign_interface",
+            "interface_name",
+            "wg_instance",
         ]
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value) | Q(address__icontains=value)
-            | Q(interface_name__icontains=value) | Q(description__icontains=value)
+            Q(name__icontains=value)
+            | Q(address__icontains=value)
+            | Q(interface_name__icontains=value)
+            | Q(description__icontains=value)
         )
 
 
 class WireGuardPeerFilterSet(NetBoxModelFilterSet):
     tunnel_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="tunnel", queryset=WireGuardTunnel.objects.all(), label="Tunnel (ID)",
+        field_name="tunnel",
+        queryset=WireGuardTunnel.objects.all(),
+        label="Tunnel (ID)",
     )
     tunnel = django_filters.ModelMultipleChoiceFilter(
-        field_name="tunnel__name", to_field_name="name", queryset=WireGuardTunnel.objects.all(),
+        field_name="tunnel__name",
+        to_field_name="name",
+        queryset=WireGuardTunnel.objects.all(),
         label="Tunnel (name)",
     )
 
     class Meta:
         model = WireGuardPeer
         fields = [
-            "id", "name", "public_key", "endpoint", "endpoint_port",
-            "persistent_keepalive", "has_preshared_key", "failover_priority", "enabled",
+            "id",
+            "name",
+            "public_key",
+            "endpoint",
+            "endpoint_port",
+            "persistent_keepalive",
+            "has_preshared_key",
+            "failover_priority",
+            "enabled",
         ]
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value) | Q(public_key__icontains=value)
-            | Q(endpoint__icontains=value) | Q(allowed_ips__icontains=value)
+            Q(name__icontains=value)
+            | Q(public_key__icontains=value)
+            | Q(endpoint__icontains=value)
+            | Q(allowed_ips__icontains=value)
             | Q(description__icontains=value)
         )

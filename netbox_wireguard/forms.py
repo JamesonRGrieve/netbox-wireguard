@@ -23,9 +23,20 @@ class WireGuardTunnelForm(NetBoxModelForm):
     class Meta:
         model = WireGuardTunnel
         fields = [
-            "device", "virtual_machine", "name", "listen_port", "address", "public_key", "mtu",
-            "dns", "assign_interface", "interface_name", "wg_instance",
-            "description", "enabled", "tags",
+            "device",
+            "virtual_machine",
+            "name",
+            "listen_port",
+            "address",
+            "public_key",
+            "mtu",
+            "dns",
+            "assign_interface",
+            "interface_name",
+            "wg_instance",
+            "description",
+            "enabled",
+            "tags",
         ]
 
 
@@ -43,15 +54,27 @@ class WireGuardPeerForm(NetBoxModelForm):
     class Meta:
         model = WireGuardPeer
         fields = [
-            "tunnel", "name", "public_key", "endpoint", "endpoint_port", "allowed_ips",
-            "persistent_keepalive", "has_preshared_key", "failover_priority", "description", "enabled", "tags",
+            "tunnel",
+            "name",
+            "public_key",
+            "endpoint",
+            "endpoint_port",
+            "allowed_ips",
+            "persistent_keepalive",
+            "has_preshared_key",
+            "failover_priority",
+            "description",
+            "enabled",
+            "tags",
         ]
 
 
 class WireGuardTunnelFilterForm(NetBoxModelFilterSetForm):
     model = WireGuardTunnel
     device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(queryset=VirtualMachine.objects.all(), required=False, label="VM")
+    virtual_machine_id = DynamicModelMultipleChoiceField(
+        queryset=VirtualMachine.objects.all(), required=False, label="VM"
+    )
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(WireGuardTunnel)
 

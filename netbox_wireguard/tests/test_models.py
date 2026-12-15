@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, constraints, FK behaviour."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -16,8 +17,11 @@ class WireGuardTunnelModelTest(TestCase):
 
     def test_create_str_and_url(self):
         t = WireGuardTunnel.objects.create(
-            device=self.device, name="tun_wg0", listen_port=51820,
-            address="172.20.20.254/24", public_key="abc123",
+            device=self.device,
+            name="tun_wg0",
+            listen_port=51820,
+            address="172.20.20.254/24",
+            public_key="abc123",
         )
         self.assertEqual(str(t), f"{self.device}: tun_wg0")
         self.assertIn("/plugins/wireguard/tunnels/", t.get_absolute_url())
@@ -54,8 +58,11 @@ class WireGuardTunnelModelTest(TestCase):
 
     def test_assigned_interface_valid(self):
         t = WireGuardTunnel(
-            device=self.device, name="tun_wg0", assign_interface=True,
-            interface_name="WG_RW", wg_instance=0,
+            device=self.device,
+            name="tun_wg0",
+            assign_interface=True,
+            interface_name="WG_RW",
+            wg_instance=0,
         )
         t.full_clean()  # must not raise; wg_instance=0 (wg0) is valid, not "missing"
         t.save()
@@ -136,13 +143,20 @@ class WireGuardPeerModelTest(TestCase):
     def setUpTestData(cls):
         cls.device = create_test_device("fw1")
         cls.tunnel = WireGuardTunnel.objects.create(
-            device=cls.device, name="tun_wg0", listen_port=51820, address="172.20.20.254/24",
+            device=cls.device,
+            name="tun_wg0",
+            listen_port=51820,
+            address="172.20.20.254/24",
         )
 
     def test_create_str_and_url(self):
         p = WireGuardPeer.objects.create(
-            tunnel=self.tunnel, name="JamesGrieveDesktop", public_key="pk1",
-            allowed_ips="172.20.20.1/32", endpoint="desktop.example.com", endpoint_port=51820,
+            tunnel=self.tunnel,
+            name="JamesGrieveDesktop",
+            public_key="pk1",
+            allowed_ips="172.20.20.1/32",
+            endpoint="desktop.example.com",
+            endpoint_port=51820,
         )
         self.assertEqual(str(p), f"{self.tunnel}: JamesGrieveDesktop")
         self.assertIn("/plugins/wireguard/peers/", p.get_absolute_url())
@@ -158,7 +172,9 @@ class WireGuardPeerModelTest(TestCase):
 
     def test_multi_value_allowed_ips_roundtrip(self):
         p = WireGuardPeer.objects.create(
-            tunnel=self.tunnel, name="site", public_key="pk3",
+            tunnel=self.tunnel,
+            name="site",
+            public_key="pk3",
             allowed_ips="10.0.0.0/24\n192.168.50.0/24",
         )
         p.refresh_from_db()
@@ -166,7 +182,10 @@ class WireGuardPeerModelTest(TestCase):
 
     def test_has_preshared_key_flag_only(self):
         p = WireGuardPeer.objects.create(
-            tunnel=self.tunnel, name="psk-peer", public_key="pk4", has_preshared_key=True,
+            tunnel=self.tunnel,
+            name="psk-peer",
+            public_key="pk4",
+            has_preshared_key=True,
         )
         self.assertTrue(p.has_preshared_key)
         field_names = {f.name for f in WireGuardPeer._meta.get_fields()}

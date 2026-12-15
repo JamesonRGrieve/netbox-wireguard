@@ -10,6 +10,7 @@ plugin models only the non-secret half so the ansible-tofu reconcilers read the 
 topology back 1:1 — without it living in ``config_context``. A ``has_preshared_key``
 boolean flags *that* a PSK exists, never its value.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.2.0"
