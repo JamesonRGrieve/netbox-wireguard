@@ -86,9 +86,9 @@ class WireGuardTunnel(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device", "virtual_machine", "name"]
+        ordering = ("device", "virtual_machine", "name")
         verbose_name = "WireGuard Tunnel"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_wireguard_tunnel_device_name"),
             models.UniqueConstraint(fields=["virtual_machine", "name"], name="netbox_wireguard_tunnel_vm_name"),
             models.CheckConstraint(
@@ -96,7 +96,7 @@ class WireGuardTunnel(NetBoxModel):
                 | Q(device__isnull=True, virtual_machine__isnull=False),
                 name="netbox_wireguard_tunnel_one_host",
             ),
-        ]
+        )
 
     @property
     def host(self):
@@ -161,16 +161,16 @@ class WireGuardPeer(NetBoxModel):
     enabled = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["tunnel", "failover_priority", "name"]
+        ordering = ("tunnel", "failover_priority", "name")
         verbose_name = "WireGuard Peer"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(fields=["tunnel", "name"], name="netbox_wireguard_peer_tunnel_name"),
             models.UniqueConstraint(
                 fields=["tunnel", "failover_priority"],
                 condition=models.Q(failover_priority__isnull=False),
                 name="netbox_wireguard_peer_tunnel_failover_priority",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.tunnel}: {self.name}"

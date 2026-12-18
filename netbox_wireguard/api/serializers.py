@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from dcim.api.serializers import DeviceSerializer
-from virtualization.api.serializers import VirtualMachineSerializer
-from vpn.api.serializers import TunnelSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
+from virtualization.api.serializers import VirtualMachineSerializer
+from vpn.api.serializers import TunnelSerializer
+
 from ..models import WireGuardPeer, WireGuardTunnel
 
 
@@ -15,7 +16,7 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WireGuardTunnel
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -37,8 +38,8 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "device", "virtual_machine", "name"]
+        )
+        brief_fields = ("id", "url", "display", "device", "virtual_machine", "name")
 
 
 class WireGuardPeerSerializer(NetBoxModelSerializer):
@@ -47,7 +48,7 @@ class WireGuardPeerSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WireGuardPeer
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -66,5 +67,5 @@ class WireGuardPeerSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "tunnel", "name"]
+        )
+        brief_fields = ("id", "url", "display", "tunnel", "name")

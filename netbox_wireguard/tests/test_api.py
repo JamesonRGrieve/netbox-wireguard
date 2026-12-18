@@ -4,11 +4,13 @@
 Endpoints are mounted at /api/plugins/wireguard/tunnels/ and /api/plugins/wireguard/peers/.
 """
 
+from typing import Any, ClassVar
+
 from netbox_services.orm import manager
 from utilities.testing import APIViewTestCases, create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
-from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
+from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
 # A tuple of bases, not a base class: a TestCase subclass with no model would itself be
 # collected and every inherited test would error.
@@ -26,8 +28,8 @@ VIEW_NAMESPACE = "plugins-api:netbox_wireguard"
 class WireGuardTunnelAPITest(*_CRUD):
     view_namespace = VIEW_NAMESPACE
     model = WireGuardTunnel
-    brief_fields = ["device", "display", "id", "name", "url", "virtual_machine"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -58,8 +60,8 @@ class WireGuardVMTunnelAPITest(*_CRUD):
 
     view_namespace = VIEW_NAMESPACE
     model = WireGuardTunnel
-    brief_fields = ["device", "display", "id", "name", "url", "virtual_machine"]
-    bulk_update_data = {"dns": "10.128.0.1"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
+    bulk_update_data: ClassVar[Any] = {"dns": "10.128.0.1"}
 
     @classmethod
     def setUpTestData(cls):
@@ -85,8 +87,8 @@ class WireGuardVMTunnelAPITest(*_CRUD):
 class WireGuardPeerAPITest(*_CRUD):
     view_namespace = VIEW_NAMESPACE
     model = WireGuardPeer
-    brief_fields = ["display", "id", "name", "tunnel", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "tunnel", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):

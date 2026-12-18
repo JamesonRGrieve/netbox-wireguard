@@ -6,6 +6,7 @@ from netbox.filtersets import NetBoxModelFilterSet
 from netbox_services.orm import all_of
 from virtualization.models import VirtualMachine
 from vpn.models import Tunnel
+
 from .models import WireGuardPeer, WireGuardTunnel
 
 
@@ -43,7 +44,7 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WireGuardTunnel
-        fields = [
+        fields = (
             "id",
             "name",
             "listen_port",
@@ -55,7 +56,7 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
             "assign_interface",
             "interface_name",
             "wg_instance",
-        ]
+        )
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -81,7 +82,7 @@ class WireGuardPeerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WireGuardPeer
-        fields = [
+        fields = (
             "id",
             "name",
             "public_key",
@@ -91,7 +92,7 @@ class WireGuardPeerFilterSet(NetBoxModelFilterSet):
             "has_preshared_key",
             "failover_priority",
             "enabled",
-        ]
+        )
 
     def search(self, queryset, name, value):
         return queryset.filter(

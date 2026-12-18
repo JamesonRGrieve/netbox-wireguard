@@ -12,6 +12,7 @@ from utilities.testing import create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
 from vpn.choices import TunnelEncapsulationChoices
 from vpn.models import Tunnel
+
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from typing import Annotated, TYPE_CHECKING
+from typing import Annotated
 
 import strawberry
 import strawberry_django
@@ -8,10 +8,7 @@ from strawberry_django import StrFilterLookup
 
 from ..models import WireGuardPeer, WireGuardTunnel
 
-if TYPE_CHECKING:
-    pass
-
-__all__ = ("WireGuardTunnelFilter", "WireGuardPeerFilter")
+__all__ = ("WireGuardPeerFilter", "WireGuardTunnelFilter")
 
 
 @strawberry_django.filter_type(WireGuardTunnel, lookups=True)

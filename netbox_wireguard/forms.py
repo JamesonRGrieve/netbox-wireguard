@@ -7,6 +7,7 @@ from utilities.forms.fields import DynamicModelChoiceField, DynamicModelMultiple
 from utilities.forms.rendering import FieldSet
 from virtualization.models import VirtualMachine
 from vpn.models import Tunnel
+
 from .models import WireGuardPeer, WireGuardTunnel
 
 
@@ -25,7 +26,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
 
     class Meta:
         model = WireGuardTunnel
-        fields = [
+        fields = (
             "vpn_tunnel",
             "device",
             "virtual_machine",
@@ -41,7 +42,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
             "description",
             "enabled",
             "tags",
-        ]
+        )
 
 
 class WireGuardPeerForm(NetBoxModelForm):
@@ -57,7 +58,7 @@ class WireGuardPeerForm(NetBoxModelForm):
 
     class Meta:
         model = WireGuardPeer
-        fields = [
+        fields = (
             "tunnel",
             "name",
             "public_key",
@@ -70,7 +71,7 @@ class WireGuardPeerForm(NetBoxModelForm):
             "description",
             "enabled",
             "tags",
-        ]
+        )
 
 
 class WireGuardTunnelFilterForm(NetBoxModelFilterSetForm):
