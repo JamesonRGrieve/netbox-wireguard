@@ -6,7 +6,7 @@ non-secret WireGuard field is a real column → a zero-loss SoT for the intended
 which the ansible-tofu reconcilers read back 1:1.
 """
 
-from typing import Any
+from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -86,7 +86,7 @@ class WireGuardTunnel(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("device", "virtual_machine", "name")
+        ordering: ClassVar[list[str]] = ["device", "virtual_machine", "name"]
         verbose_name = "WireGuard Tunnel"
         constraints = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_wireguard_tunnel_device_name"),
@@ -161,7 +161,7 @@ class WireGuardPeer(NetBoxModel):
     enabled = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ("tunnel", "failover_priority", "name")
+        ordering: ClassVar[list[str]] = ["tunnel", "failover_priority", "name"]
         verbose_name = "WireGuard Peer"
         constraints = (
             models.UniqueConstraint(fields=["tunnel", "name"], name="netbox_wireguard_peer_tunnel_name"),
