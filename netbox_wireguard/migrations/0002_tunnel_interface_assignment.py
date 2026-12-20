@@ -2,14 +2,21 @@
 # Hand-authored migration (NetBox disables makemigrations in production).
 # Verify against the target NetBox before deploy:
 #   python manage.py makemigrations netbox_wireguard --check --dry-run
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_wireguard", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name="wireguardtunnel",
             name="assign_interface",
