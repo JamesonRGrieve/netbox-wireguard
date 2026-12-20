@@ -56,6 +56,8 @@ class WireGuardTunnel(NetBoxModel):
         blank=True,
         related_name="wg_tunnels",
     )
+    device_id: int | None
+    virtual_machine_id: int | None
     name = models.CharField(max_length=64, help_text="Tunnel/interface name (e.g. tun_wg0).")
     listen_port = models.PositiveIntegerField(null=True, blank=True)
     address = models.CharField(
