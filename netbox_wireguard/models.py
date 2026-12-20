@@ -8,7 +8,7 @@ which the ansible-tofu reconcilers read back 1:1.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -16,10 +16,6 @@ from django.db.models import Q
 from django.urls import reverse
 from netbox.models import NetBoxModel
 from vpn.choices import TunnelEncapsulationChoices
-
-if TYPE_CHECKING:
-    from dcim.models import Device
-    from virtualization.models import VirtualMachine
 
 WIREGUARD = TunnelEncapsulationChoices.ENCAP_WIREGUARD
 
@@ -37,7 +33,7 @@ class WireGuardTunnel(NetBoxModel):
     tunnel's own name, description and status.
     """
 
-    vpn_tunnel = models.OneToOneField(
+    vpn_tunnel: models.OneToOneField[Any | None] = models.OneToOneField(
         "vpn.Tunnel",
         on_delete=models.CASCADE,
         null=True,
@@ -107,7 +103,7 @@ class WireGuardTunnel(NetBoxModel):
         )
 
     @property
-    def host(self) -> Device | VirtualMachine | None:
+    def host(self) -> Any:
         """The tunnel's host — the device or the VM, whichever is set."""
         return self.device or self.virtual_machine
 
@@ -151,7 +147,7 @@ class WireGuardPeer(NetBoxModel):
         help_text="Peer endpoint host/FQDN; blank for roadwarrior peers with no fixed endpoint.",
     )
     endpoint_port: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
-    allowed_ips = models.TextField(
+    allowed_ips: models.TextField[str] = models.TextField(
         blank=True,
         help_text="Allowed CIDRs, one per line or comma-separated.",
     )

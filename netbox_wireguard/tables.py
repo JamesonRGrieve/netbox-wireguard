@@ -12,13 +12,13 @@ class WireGuardTunnelTable(NetBoxTable):
     device: tables.Column = tables.Column(linkify=True)
     virtual_machine: tables.Column = tables.Column(linkify=True)
     vpn_tunnel: tables.Column = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
     enabled: columns.BooleanColumn = columns.BooleanColumn()
     assign_interface: columns.BooleanColumn = columns.BooleanColumn()
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardtunnel_list")
 
     class Meta(NetBoxTable.Meta):
-        model = WireGuardTunnel
+        model: type[WireGuardTunnel] = WireGuardTunnel
         fields = (
             "pk",
             "id",
@@ -45,13 +45,13 @@ class WireGuardTunnelTable(NetBoxTable):
 
 class WireGuardPeerTable(NetBoxTable):
     tunnel: tables.Column = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
     has_preshared_key: columns.BooleanColumn = columns.BooleanColumn()
     enabled: columns.BooleanColumn = columns.BooleanColumn()
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardpeer_list")
 
     class Meta(NetBoxTable.Meta):
-        model = WireGuardPeer
+        model: type[WireGuardPeer] = WireGuardPeer
         fields = (
             "pk",
             "id",

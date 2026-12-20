@@ -4,6 +4,8 @@
 Endpoints are mounted at /api/plugins/wireguard/tunnels/ and /api/plugins/wireguard/peers/.
 """
 
+from __future__ import annotations
+
 import unittest
 from typing import Any, ClassVar
 
@@ -36,7 +38,7 @@ VIEW_NAMESPACE = "plugins-api:netbox_wireguard"
 
 class WireGuardTunnelAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
-    model = WireGuardTunnel
+    model: type[WireGuardTunnel] = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -68,7 +70,7 @@ class WireGuardVMTunnelAPITest(_CRUD):
     """Tunnels hosted on a virtual machine (e.g. a guest's own VPN client)."""
 
     view_namespace = VIEW_NAMESPACE
-    model = WireGuardTunnel
+    model: type[WireGuardTunnel] = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
     bulk_update_data: ClassVar[Any] = {"dns": "10.128.0.1"}
 
@@ -95,7 +97,7 @@ class WireGuardVMTunnelAPITest(_CRUD):
 
 class WireGuardPeerAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
-    model = WireGuardPeer
+    model: type[WireGuardPeer] = WireGuardPeer
     brief_fields: ClassVar[Any] = ["display", "id", "name", "tunnel", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 

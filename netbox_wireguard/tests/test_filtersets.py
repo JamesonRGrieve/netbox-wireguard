@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from django.test import TestCase
 from netbox_services.orm import manager
 from utilities.testing import create_test_device
@@ -10,9 +12,12 @@ from utilities.testing import create_test_device
 from netbox_wireguard.filtersets import WireGuardPeerFilterSet, WireGuardTunnelFilterSet
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
+if TYPE_CHECKING:
+    from utilities.querysets import RestrictedQuerySet
+
 
 class WireGuardTunnelFilterSetTest(TestCase):
-    queryset = WireGuardTunnel.objects.all()
+    queryset: RestrictedQuerySet[WireGuardTunnel, WireGuardTunnel] = WireGuardTunnel.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -41,7 +46,7 @@ class WireGuardTunnelFilterSetTest(TestCase):
 
 
 class WireGuardPeerFilterSetTest(TestCase):
-    queryset = WireGuardPeer.objects.all()
+    queryset: RestrictedQuerySet[WireGuardPeer, WireGuardPeer] = WireGuardPeer.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:

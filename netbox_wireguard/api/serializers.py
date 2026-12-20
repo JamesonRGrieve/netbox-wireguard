@@ -12,14 +12,16 @@ from ..models import WireGuardPeer, WireGuardTunnel
 
 
 class WireGuardTunnelSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wireguard-api:wireguardtunnel-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_wireguard-api:wireguardtunnel-detail"
+    )
     device: DeviceSerializer = DeviceSerializer(nested=True, required=False, allow_null=True)
     virtual_machine: VirtualMachineSerializer = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
     vpn_tunnel: TunnelSerializer = TunnelSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = WireGuardTunnel
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -46,12 +48,14 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
 
 
 class WireGuardPeerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wireguard-api:wireguardpeer-detail")
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_wireguard-api:wireguardpeer-detail"
+    )
     tunnel: WireGuardTunnelSerializer = WireGuardTunnelSerializer(nested=True)
 
     class Meta:
         model = WireGuardPeer
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",

@@ -21,7 +21,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
         queryset=all_of(Tunnel), required=False, label="Native tunnel"
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("vpn_tunnel", "device", "virtual_machine", "name", "enabled", name="Tunnel"),
         FieldSet("listen_port", "address", "mtu", "dns", name="Interface"),
         FieldSet("assign_interface", "interface_name", "wg_instance", name="Interface assignment"),
@@ -31,7 +31,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
 
     class Meta:
         model = WireGuardTunnel
-        fields = (
+        fields: tuple[str, ...] = (
             "vpn_tunnel",
             "device",
             "virtual_machine",
@@ -53,7 +53,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
 class WireGuardPeerForm(NetBoxModelForm):
     tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WireGuardTunnel))
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("tunnel", "name", "enabled", name="Peer"),
         FieldSet("public_key", "has_preshared_key", name="Keys (non-secret)"),
         FieldSet("endpoint", "endpoint_port", "allowed_ips", "persistent_keepalive", name="Connection"),
