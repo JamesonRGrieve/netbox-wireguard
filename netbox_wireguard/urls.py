@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from django.urls import path
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
 
-urlpatterns = [
+if TYPE_CHECKING:
+    from django.urls import URLPattern
+
+
+urlpatterns: list[URLPattern] = [
     # Tunnels
     path("tunnels/", views.WireGuardTunnelListView.as_view(), name="wireguardtunnel_list"),
     path("tunnels/add/", views.WireGuardTunnelEditView.as_view(), name="wireguardtunnel_add"),

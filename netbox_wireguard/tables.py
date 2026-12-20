@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
 from .models import WireGuardPeer, WireGuardTunnel
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from django.db.models import Model
 
 
 class WireGuardTunnelTable(NetBoxTable):
@@ -18,8 +25,8 @@ class WireGuardTunnelTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardtunnel_list")
 
     class Meta(NetBoxTable.Meta):
-        model: type[WireGuardTunnel] = WireGuardTunnel
-        fields = (
+        model: type[Model] = WireGuardTunnel
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -40,7 +47,7 @@ class WireGuardTunnelTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "virtual_machine", "name", "listen_port", "address", "enabled")
+        default_columns: Sequence[str] = ("device", "virtual_machine", "name", "listen_port", "address", "enabled")
 
 
 class WireGuardPeerTable(NetBoxTable):
@@ -51,8 +58,8 @@ class WireGuardPeerTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardpeer_list")
 
     class Meta(NetBoxTable.Meta):
-        model: type[WireGuardPeer] = WireGuardPeer
-        fields = (
+        model: type[Model] = WireGuardPeer
+        fields: Sequence[str] = (
             "pk",
             "id",
             "tunnel",
@@ -70,7 +77,7 @@ class WireGuardPeerTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = (
+        default_columns: Sequence[str] = (
             "tunnel",
             "name",
             "endpoint",

@@ -7,13 +7,16 @@ Endpoints are mounted at /api/plugins/wireguard/tunnels/ and /api/plugins/wiregu
 from __future__ import annotations
 
 import unittest
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from netbox_services.orm import manager
 from utilities.testing import APIViewTestCases, create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
 
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
+
+if TYPE_CHECKING:
+    from django.db.models import Model
 
 
 class _CRUD(
@@ -38,9 +41,11 @@ VIEW_NAMESPACE = "plugins-api:netbox_wireguard"
 
 class WireGuardTunnelAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
-    model: type[WireGuardTunnel] = WireGuardTunnel
+    model: type[Model] = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
+
+    create_data: ClassVar[list[dict[str, Any]]]
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -70,9 +75,11 @@ class WireGuardVMTunnelAPITest(_CRUD):
     """Tunnels hosted on a virtual machine (e.g. a guest's own VPN client)."""
 
     view_namespace = VIEW_NAMESPACE
-    model: type[WireGuardTunnel] = WireGuardTunnel
+    model: type[Model] = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
     bulk_update_data: ClassVar[Any] = {"dns": "10.128.0.1"}
+
+    create_data: ClassVar[list[dict[str, Any]]]
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -97,9 +104,11 @@ class WireGuardVMTunnelAPITest(_CRUD):
 
 class WireGuardPeerAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
-    model: type[WireGuardPeer] = WireGuardPeer
+    model: type[Model] = WireGuardPeer
     brief_fields: ClassVar[Any] = ["display", "id", "name", "tunnel", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
+
+    create_data: ClassVar[list[dict[str, Any]]]
 
     @classmethod
     def setUpTestData(cls) -> None:
