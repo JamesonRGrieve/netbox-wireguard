@@ -4,6 +4,7 @@
 Endpoints are mounted at /api/plugins/wireguard/tunnels/ and /api/plugins/wireguard/peers/.
 """
 
+import unittest
 from typing import Any, ClassVar
 
 from netbox_services.orm import manager
@@ -12,20 +13,28 @@ from virtualization.models import Cluster, ClusterType, VirtualMachine
 
 from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
-# A tuple of bases, not a base class: a TestCase subclass with no model would itself be
-# collected and every inherited test would error.
-_CRUD = (
+
+class _CRUD(
     APIViewTestCases.GetObjectViewTestCase,
     APIViewTestCases.ListObjectsViewTestCase,
     APIViewTestCases.CreateObjectViewTestCase,
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
-)
+):
+    """Shared CRUD bases. A TestCase subclass with no model would itself be collected, so skip it."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if cls is _CRUD:
+            raise unittest.SkipTest("abstract API test base")
+        super().setUpClass()
+
+
 # Plugin API URLs live under the `plugins-api` namespace; NetBox appends `-api`.
 VIEW_NAMESPACE = "plugins-api:netbox_wireguard"
 
 
-class WireGuardTunnelAPITest(*_CRUD):
+class WireGuardTunnelAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
     model = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
@@ -55,7 +64,7 @@ class WireGuardTunnelAPITest(*_CRUD):
         ]
 
 
-class WireGuardVMTunnelAPITest(*_CRUD):
+class WireGuardVMTunnelAPITest(_CRUD):
     """Tunnels hosted on a virtual machine (e.g. a guest's own VPN client)."""
 
     view_namespace = VIEW_NAMESPACE
@@ -84,7 +93,7 @@ class WireGuardVMTunnelAPITest(*_CRUD):
         ]
 
 
-class WireGuardPeerAPITest(*_CRUD):
+class WireGuardPeerAPITest(_CRUD):
     view_namespace = VIEW_NAMESPACE
     model = WireGuardPeer
     brief_fields: ClassVar[Any] = ["display", "id", "name", "tunnel", "url"]
