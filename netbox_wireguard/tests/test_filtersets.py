@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from django.test import TestCase
 from netbox_services.orm import manager
@@ -17,6 +17,8 @@ if TYPE_CHECKING:
 
 
 class WireGuardTunnelFilterSetTest(TestCase):
+    beta: Any
+    alpha: Any
     queryset: RestrictedQuerySet[WireGuardTunnel, WireGuardTunnel] = WireGuardTunnel.objects.all()
 
     @classmethod
