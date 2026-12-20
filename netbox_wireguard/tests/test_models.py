@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from dcim.models import Device
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -19,6 +20,8 @@ from netbox_wireguard.models import WireGuardPeer, WireGuardTunnel
 
 
 class WireGuardTunnelModelTest(TestCase):
+    device: Device
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("fw1")
@@ -96,6 +99,9 @@ class WireGuardTunnelModelTest(TestCase):
 class WireGuardTunnelHostTest(TestCase):
     """A tunnel lives on exactly one host: a device or a virtual machine."""
 
+    device: Device
+    vm: VirtualMachine
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("fw1")
@@ -147,6 +153,9 @@ class WireGuardTunnelHostTest(TestCase):
 
 
 class WireGuardPeerModelTest(TestCase):
+    device: Device
+    tunnel: WireGuardTunnel
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("fw1")

@@ -8,7 +8,7 @@ which the ansible-tofu reconcilers read back 1:1.
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -16,6 +16,10 @@ from django.db.models import Q
 from django.urls import reverse
 from netbox.models import NetBoxModel
 from vpn.choices import TunnelEncapsulationChoices
+
+if TYPE_CHECKING:
+    from django.db.models.manager import RelatedManager
+    from utilities.querysets import RestrictedQuerySet
 
 WIREGUARD = TunnelEncapsulationChoices.ENCAP_WIREGUARD
 
@@ -89,6 +93,9 @@ class WireGuardTunnel(NetBoxModel):
         help_text="WireGuard instance number → interface device wg<instance> (e.g. 0 → wg0). Required when assign_interface is set.",
     )
 
+    if TYPE_CHECKING:
+        peers: RelatedManager[WireGuardPeer, RestrictedQuerySet[WireGuardPeer]]
+
     class Meta:
         ordering: ClassVar[list[str]] = ["device", "virtual_machine", "name"]
         verbose_name = "WireGuard Tunnel"
@@ -137,6 +144,7 @@ class WireGuardPeer(NetBoxModel):
     tunnel: models.ForeignKey[WireGuardTunnel] = models.ForeignKey(
         WireGuardTunnel, on_delete=models.CASCADE, related_name="peers"
     )
+    tunnel_id: int
     name: models.CharField[str] = models.CharField(
         max_length=128, help_text="Peer description (e.g. JamesGrieveDesktop)."
     )
