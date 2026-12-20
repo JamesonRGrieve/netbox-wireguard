@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 import django_filters
 from dcim.models import Device
-from django.db.models import Q
+from django.db.models import Q, QuerySet
 from netbox.filtersets import NetBoxModelFilterSet
 from netbox_services.orm import all_of
 from virtualization.models import VirtualMachine
@@ -58,7 +60,7 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
             "wg_instance",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WireGuardTunnel], name: str, value: str) -> QuerySet[WireGuardTunnel]:
         return queryset.filter(
             Q(name__icontains=value)
             | Q(address__icontains=value)
@@ -94,7 +96,7 @@ class WireGuardPeerFilterSet(NetBoxModelFilterSet):
             "enabled",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WireGuardPeer], name: str, value: str) -> QuerySet[WireGuardPeer]:
         return queryset.filter(
             Q(name__icontains=value)
             | Q(public_key__icontains=value)

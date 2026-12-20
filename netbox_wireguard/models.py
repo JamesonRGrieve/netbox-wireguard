@@ -6,7 +6,9 @@ non-secret WireGuard field is a real column → a zero-loss SoT for the intended
 which the ansible-tofu reconcilers read back 1:1.
 """
 
-from typing import Any, ClassVar
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -14,6 +16,10 @@ from django.db.models import Q
 from django.urls import reverse
 from netbox.models import NetBoxModel
 from vpn.choices import TunnelEncapsulationChoices
+
+if TYPE_CHECKING:
+    from dcim.models import Device
+    from virtualization.models import VirtualMachine
 
 WIREGUARD = TunnelEncapsulationChoices.ENCAP_WIREGUARD
 
@@ -99,7 +105,7 @@ class WireGuardTunnel(NetBoxModel):
         )
 
     @property
-    def host(self):
+    def host(self) -> Device | VirtualMachine | None:
         """The tunnel's host — the device or the VM, whichever is set."""
         return self.device or self.virtual_machine
 
@@ -115,10 +121,10 @@ class WireGuardTunnel(NetBoxModel):
             if missing:
                 raise ValidationError({f: "Required when assign_interface is set." for f in missing})
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.host}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wireguard:wireguardtunnel", args=[self.pk])
 
 
@@ -172,8 +178,8 @@ class WireGuardPeer(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.tunnel}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wireguard:wireguardpeer", args=[self.pk])

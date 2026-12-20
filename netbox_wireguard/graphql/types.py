@@ -27,4 +27,4 @@ class WireGuardTunnelType(NetBoxObjectType):
 class WireGuardPeerType(NetBoxObjectType):
     name: str
     public_key: str
-    tunnel: Annotated["WireGuardTunnelType", strawberry.lazy("netbox_wireguard.graphql.types")]
+    tunnel: Annotated[WireGuardTunnelType, strawberry.lazy("netbox_wireguard.graphql.types")]
