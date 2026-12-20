@@ -46,10 +46,10 @@ class WireGuardTunnel(NetBoxModel):
         help_text="The native NetBox tunnel this extends (N6); its encapsulation must be WireGuard.",
     )
 
-    device = models.ForeignKey(
+    device: models.ForeignKey[Any | None] = models.ForeignKey(
         "dcim.Device", on_delete=models.CASCADE, null=True, blank=True, related_name="wg_tunnels"
     )
-    virtual_machine = models.ForeignKey(
+    virtual_machine: models.ForeignKey[Any | None] = models.ForeignKey(
         "virtualization.VirtualMachine",
         on_delete=models.CASCADE,
         null=True,
@@ -58,36 +58,36 @@ class WireGuardTunnel(NetBoxModel):
     )
     device_id: int | None
     virtual_machine_id: int | None
-    name = models.CharField(max_length=64, help_text="Tunnel/interface name (e.g. tun_wg0).")
-    listen_port = models.PositiveIntegerField(null=True, blank=True)
-    address = models.CharField(
+    name: models.CharField[str] = models.CharField(max_length=64, help_text="Tunnel/interface name (e.g. tun_wg0).")
+    listen_port: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
+    address: models.CharField[str] = models.CharField(
         max_length=64,
         blank=True,
         help_text="Tunnel interface CIDR (e.g. 172.20.20.254/24); blank if none.",
     )
-    public_key = models.CharField(
+    public_key: models.CharField[str] = models.CharField(
         max_length=128,
         blank=True,
         help_text="Tunnel public key (NON-secret; the private key lives in OpenBao).",
     )
-    mtu = models.PositiveIntegerField(null=True, blank=True)
-    dns = models.CharField(
+    mtu: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
+    dns: models.CharField[str] = models.CharField(
         max_length=255,
         blank=True,
         help_text="Resolvers used while the tunnel is up, comma-separated (wg-quick DNS=); blank if none.",
     )
-    description = models.CharField(max_length=200, blank=True)
-    enabled = models.BooleanField(default=True)
-    assign_interface = models.BooleanField(
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
+    assign_interface: models.BooleanField[bool] = models.BooleanField(
         default=False,
         help_text="Assign this tunnel as an OPNsense/pfSense interface (optN) so firewall/NAT rules can target it by name.",
     )
-    interface_name = models.CharField(
+    interface_name: models.CharField[str] = models.CharField(
         max_length=64,
         blank=True,
         help_text="Interface description when assigned (e.g. WG_RW); the stable name rules reference. Required when assign_interface is set.",
     )
-    wg_instance = models.PositiveSmallIntegerField(
+    wg_instance: models.PositiveSmallIntegerField[int | None] = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
         help_text="WireGuard instance number → interface device wg<instance> (e.g. 0 → wg0). Required when assign_interface is set.",
@@ -96,7 +96,7 @@ class WireGuardTunnel(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["device", "virtual_machine", "name"]
         verbose_name = "WireGuard Tunnel"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, models.UniqueConstraint, models.CheckConstraint] = (
             models.UniqueConstraint(fields=["device", "name"], name="netbox_wireguard_tunnel_device_name"),
             models.UniqueConstraint(fields=["virtual_machine", "name"], name="netbox_wireguard_tunnel_vm_name"),
             models.CheckConstraint(
@@ -138,25 +138,29 @@ class WireGuardPeer(NetBoxModel):
     *that* a PSK exists so reconcilers know to fetch one, never the value itself.
     """
 
-    tunnel = models.ForeignKey(WireGuardTunnel, on_delete=models.CASCADE, related_name="peers")
-    name = models.CharField(max_length=128, help_text="Peer description (e.g. JamesGrieveDesktop).")
-    public_key = models.CharField(max_length=128)
-    endpoint = models.CharField(
+    tunnel: models.ForeignKey[WireGuardTunnel] = models.ForeignKey(
+        WireGuardTunnel, on_delete=models.CASCADE, related_name="peers"
+    )
+    name: models.CharField[str] = models.CharField(
+        max_length=128, help_text="Peer description (e.g. JamesGrieveDesktop)."
+    )
+    public_key: models.CharField[str] = models.CharField(max_length=128)
+    endpoint: models.CharField[str] = models.CharField(
         max_length=255,
         blank=True,
         help_text="Peer endpoint host/FQDN; blank for roadwarrior peers with no fixed endpoint.",
     )
-    endpoint_port = models.PositiveIntegerField(null=True, blank=True)
+    endpoint_port: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
     allowed_ips = models.TextField(
         blank=True,
         help_text="Allowed CIDRs, one per line or comma-separated.",
     )
-    persistent_keepalive = models.PositiveIntegerField(null=True, blank=True)
-    has_preshared_key = models.BooleanField(
+    persistent_keepalive: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
+    has_preshared_key: models.BooleanField[bool] = models.BooleanField(
         default=False,
         help_text="Flag only: a PSK exists for this peer (the value lives in OpenBao, NOT here).",
     )
-    failover_priority = models.PositiveSmallIntegerField(
+    failover_priority: models.PositiveSmallIntegerField[int | None] = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
         help_text=(
@@ -165,13 +169,13 @@ class WireGuardPeer(NetBoxModel):
             "and moves to the next when the active one stops handshaking. Blank = always-on peer."
         ),
     )
-    description = models.CharField(max_length=200, blank=True)
-    enabled = models.BooleanField(default=True)
+    description: models.CharField[str] = models.CharField(max_length=200, blank=True)
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["tunnel", "failover_priority", "name"]
         verbose_name = "WireGuard Peer"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(fields=["tunnel", "name"], name="netbox_wireguard_peer_tunnel_name"),
             models.UniqueConstraint(
                 fields=["tunnel", "failover_priority"],

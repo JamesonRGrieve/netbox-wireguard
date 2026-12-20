@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
 from dcim.api.serializers import DeviceSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
@@ -10,9 +13,9 @@ from ..models import WireGuardPeer, WireGuardTunnel
 
 class WireGuardTunnelSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wireguard-api:wireguardtunnel-detail")
-    device = DeviceSerializer(nested=True, required=False, allow_null=True)
-    virtual_machine = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
-    vpn_tunnel = TunnelSerializer(nested=True, required=False, allow_null=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True, required=False, allow_null=True)
+    virtual_machine: VirtualMachineSerializer = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
+    vpn_tunnel: TunnelSerializer = TunnelSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = WireGuardTunnel
@@ -39,12 +42,12 @@ class WireGuardTunnelSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "device", "virtual_machine", "name")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "device", "virtual_machine", "name")
 
 
 class WireGuardPeerSerializer(NetBoxModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wireguard-api:wireguardpeer-detail")
-    tunnel = WireGuardTunnelSerializer(nested=True)
+    tunnel: WireGuardTunnelSerializer = WireGuardTunnelSerializer(nested=True)
 
     class Meta:
         model = WireGuardPeer
@@ -68,4 +71,4 @@ class WireGuardPeerSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "tunnel", "name")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "tunnel", "name")

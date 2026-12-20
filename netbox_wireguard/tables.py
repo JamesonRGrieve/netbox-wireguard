@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -6,13 +9,13 @@ from .models import WireGuardPeer, WireGuardTunnel
 
 
 class WireGuardTunnelTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    virtual_machine = tables.Column(linkify=True)
-    vpn_tunnel = tables.Column(linkify=True)
+    device: tables.Column = tables.Column(linkify=True)
+    virtual_machine: tables.Column = tables.Column(linkify=True)
+    vpn_tunnel: tables.Column = tables.Column(linkify=True)
     name = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    assign_interface = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardtunnel_list")
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    assign_interface: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardtunnel_list")
 
     class Meta(NetBoxTable.Meta):
         model = WireGuardTunnel
@@ -41,11 +44,11 @@ class WireGuardTunnelTable(NetBoxTable):
 
 
 class WireGuardPeerTable(NetBoxTable):
-    tunnel = tables.Column(linkify=True)
+    tunnel: tables.Column = tables.Column(linkify=True)
     name = tables.Column(linkify=True)
-    has_preshared_key = columns.BooleanColumn()
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardpeer_list")
+    has_preshared_key: columns.BooleanColumn = columns.BooleanColumn()
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_wireguard:wireguardpeer_list")
 
     class Meta(NetBoxTable.Meta):
         model = WireGuardPeer

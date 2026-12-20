@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
 _tunnels = PluginMenuItem(
@@ -12,7 +15,7 @@ _peers = PluginMenuItem(
     buttons=[PluginMenuButton("plugins:netbox_wireguard:wireguardpeer_add", "Add", "mdi mdi-plus-thick")],
 )
 
-menu = PluginMenu(
+menu: PluginMenu = PluginMenu(
     label="WireGuard",
     groups=(("WireGuard", (_tunnels, _peers)),),
     icon_class="mdi mdi-vpn",

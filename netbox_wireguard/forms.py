@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
 from dcim.models import Device
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
@@ -12,9 +15,11 @@ from .models import WireGuardPeer, WireGuardTunnel
 
 
 class WireGuardTunnelForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=all_of(Device), required=False)
-    virtual_machine = DynamicModelChoiceField(queryset=all_of(VirtualMachine), required=False)
-    vpn_tunnel = DynamicModelChoiceField(queryset=all_of(Tunnel), required=False, label="Native tunnel")
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(Device), required=False)
+    virtual_machine: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(VirtualMachine), required=False)
+    vpn_tunnel: DynamicModelChoiceField = DynamicModelChoiceField(
+        queryset=all_of(Tunnel), required=False, label="Native tunnel"
+    )
 
     fieldsets = (
         FieldSet("vpn_tunnel", "device", "virtual_machine", "name", "enabled", name="Tunnel"),
@@ -46,7 +51,7 @@ class WireGuardTunnelForm(NetBoxModelForm):
 
 
 class WireGuardPeerForm(NetBoxModelForm):
-    tunnel = DynamicModelChoiceField(queryset=all_of(WireGuardTunnel))
+    tunnel: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WireGuardTunnel))
 
     fieldsets = (
         FieldSet("tunnel", "name", "enabled", name="Peer"),
@@ -58,7 +63,7 @@ class WireGuardPeerForm(NetBoxModelForm):
 
     class Meta:
         model = WireGuardPeer
-        fields = (
+        fields: tuple[str, ...] = (
             "tunnel",
             "name",
             "public_key",
@@ -76,16 +81,24 @@ class WireGuardPeerForm(NetBoxModelForm):
 
 class WireGuardTunnelFilterForm(NetBoxModelFilterSetForm):
     model = WireGuardTunnel
-    device_id = DynamicModelMultipleChoiceField(queryset=all_of(Device), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(queryset=all_of(VirtualMachine), required=False, label="VM")
-    vpn_tunnel_id = DynamicModelMultipleChoiceField(queryset=all_of(Tunnel), required=False, label="Native tunnel")
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(WireGuardTunnel)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(Device), required=False, label="Device"
+    )
+    virtual_machine_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(VirtualMachine), required=False, label="VM"
+    )
+    vpn_tunnel_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(Tunnel), required=False, label="Native tunnel"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(WireGuardTunnel)
 
 
 class WireGuardPeerFilterForm(NetBoxModelFilterSetForm):
     model = WireGuardPeer
-    tunnel_id = DynamicModelMultipleChoiceField(queryset=all_of(WireGuardTunnel), required=False, label="Tunnel")
-    has_preshared_key = forms.NullBooleanField(required=False)
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(WireGuardPeer)
+    tunnel_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WireGuardTunnel), required=False, label="Tunnel"
+    )
+    has_preshared_key: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(WireGuardPeer)

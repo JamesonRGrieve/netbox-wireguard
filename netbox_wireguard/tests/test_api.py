@@ -41,7 +41,7 @@ class WireGuardTunnelAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         device = create_test_device("fw1")
         manager(WireGuardTunnel).bulk_create(
             [
@@ -73,7 +73,7 @@ class WireGuardVMTunnelAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"dns": "10.128.0.1"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cluster_type = manager(ClusterType).create(name="ct1", slug="ct1")
         vm = manager(VirtualMachine).create(
             name="vm1",
@@ -100,7 +100,7 @@ class WireGuardPeerAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         device = create_test_device("fw1")
         tunnel = manager(WireGuardTunnel).create(
             device=device,

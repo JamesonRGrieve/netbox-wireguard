@@ -16,29 +16,29 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
     # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in
     # Meta.fields, so `?device_id=` would be silently ignored. NetBox convention is
     # `<fk>_id` (by PK) + `<fk>` (by natural key).
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device",
         queryset=all_of(Device),
         label="Device (ID)",
     )
-    device = django_filters.ModelMultipleChoiceFilter(
+    device: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device__name",
         to_field_name="name",
         queryset=all_of(Device),
         label="Device (name)",
     )
-    virtual_machine_id = django_filters.ModelMultipleChoiceFilter(
+    virtual_machine_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="virtual_machine",
         queryset=all_of(VirtualMachine),
         label="VM (ID)",
     )
-    virtual_machine = django_filters.ModelMultipleChoiceFilter(
+    virtual_machine: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="virtual_machine__name",
         to_field_name="name",
         queryset=all_of(VirtualMachine),
         label="VM (name)",
     )
-    vpn_tunnel_id = django_filters.ModelMultipleChoiceFilter(
+    vpn_tunnel_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="vpn_tunnel",
         queryset=all_of(Tunnel),
         label="Native tunnel (ID)",
@@ -46,7 +46,7 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WireGuardTunnel
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "name",
             "listen_port",
@@ -70,12 +70,12 @@ class WireGuardTunnelFilterSet(NetBoxModelFilterSet):
 
 
 class WireGuardPeerFilterSet(NetBoxModelFilterSet):
-    tunnel_id = django_filters.ModelMultipleChoiceFilter(
+    tunnel_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="tunnel",
         queryset=all_of(WireGuardTunnel),
         label="Tunnel (ID)",
     )
-    tunnel = django_filters.ModelMultipleChoiceFilter(
+    tunnel: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="tunnel__name",
         to_field_name="name",
         queryset=all_of(WireGuardTunnel),
@@ -84,7 +84,7 @@ class WireGuardPeerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WireGuardPeer
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "name",
             "public_key",
