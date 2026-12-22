@@ -1,11 +1,16 @@
 {% extends 'generic/object.html' %}
 {% load helpers %}
+{# Long values (keys, URLs, paths) wrap at any point on a phone; labels keep their words whole. #}
+{% block head %}
+  {{ block.super }}
+  <style>.attr-table td { overflow-wrap: anywhere; }</style>
+{% endblock head %}
 {% block content %}
 <div class="row">
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">WireGuard Tunnel</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Device</th><td>{{ object.device|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Virtual machine</th><td>{{ object.virtual_machine|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
@@ -19,7 +24,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Key (non-secret)</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Public key</th><td><code>{{ object.public_key|placeholder }}</code></td></tr>
       </table>
     </div>
@@ -27,7 +32,7 @@
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">Peers</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% for peer in object.peers.all %}
         <tr><td>{{ peer|linkify }}</td><td>{{ peer.endpoint|placeholder }}</td></tr>
         {% empty %}
