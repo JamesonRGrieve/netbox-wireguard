@@ -75,6 +75,8 @@ class WireGuardVMTunnelAPITest(_CRUD):
     """Tunnels hosted on a virtual machine (e.g. a guest's own VPN client)."""
 
     view_namespace = VIEW_NAMESPACE
+    # Its own query-count key: it lists the same model as another API test with other rows (NetBox 4.7).
+    query_count_model_label: ClassVar[str] = "wireguardtunnel-vm"
     model: type[Model] = WireGuardTunnel
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "virtual_machine"]
     bulk_update_data: ClassVar[Any] = {"dns": "10.128.0.1"}

@@ -1,4 +1,5 @@
 {
   "wireguardpeer:api_list_objects": 14,
+  "wireguardtunnel-vm:api_list_objects": 13,
   "wireguardtunnel:api_list_objects": 13
 }
