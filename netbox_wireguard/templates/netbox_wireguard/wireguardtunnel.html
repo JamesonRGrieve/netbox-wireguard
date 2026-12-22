@@ -7,7 +7,7 @@
 {% endblock head %}
 {% block content %}
 <div class="row">
-  <div class="col col-md-6">
+  <div class="col-12 col-md-6">
     <div class="card">
       <h2 class="card-header">WireGuard Tunnel</h2>
       <table class="table table-hover attr-table">
@@ -25,11 +25,11 @@
     <div class="card">
       <h2 class="card-header">Key (non-secret)</h2>
       <table class="table table-hover attr-table">
-        <tr><th scope="row">Public key</th><td><code>{{ object.public_key|placeholder }}</code></td></tr>
+        <tr><th scope="row">Public key</th><td><code class="text-break">{{ object.public_key|placeholder }}</code></td></tr>
       </table>
     </div>
   </div>
-  <div class="col col-md-6">
+  <div class="col-12 col-md-6">
     <div class="card">
       <h2 class="card-header">Peers</h2>
       <table class="table table-hover attr-table">
