@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-wireguard
 
-A NetBox 4.6 plugin: a **native source of truth for WireGuard tunnel and peer
+A NetBox 4.6 and 4.7 plugin: a **native source of truth for WireGuard tunnel and peer
 topology** on OPNsense/pfSense (and any other WireGuard host modeled as a NetBox
 `dcim.Device`).
 
