@@ -5,7 +5,7 @@
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">WireGuard Tunnel</h2>
-      <table class="table table-hover attr-table">
+      <table class="table table-hover attr-table text-break">
         <tr><th scope="row">Device</th><td>{{ object.device|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Virtual machine</th><td>{{ object.virtual_machine|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
@@ -19,7 +19,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Key (non-secret)</h2>
-      <table class="table table-hover attr-table">
+      <table class="table table-hover attr-table text-break">
         <tr><th scope="row">Public key</th><td><code>{{ object.public_key|placeholder }}</code></td></tr>
       </table>
     </div>
@@ -27,7 +27,7 @@
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">Peers</h2>
-      <table class="table table-hover attr-table">
+      <table class="table table-hover attr-table text-break">
         {% for peer in object.peers.all %}
         <tr><td>{{ peer|linkify }}</td><td>{{ peer.endpoint|placeholder }}</td></tr>
         {% empty %}
