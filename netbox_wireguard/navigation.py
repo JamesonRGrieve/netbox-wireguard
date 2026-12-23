@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
+from .menuperms import guarded
+
 _tunnels = PluginMenuItem(
     link="plugins:netbox_wireguard:wireguardtunnel_list",
     link_text="Tunnels",
@@ -20,3 +22,4 @@ menu: PluginMenu = PluginMenu(
     groups=(("WireGuard", (_tunnels, _peers)),),
     icon_class="mdi mdi-vpn",
 )
+menu = guarded(menu)
