@@ -8,6 +8,7 @@ from django.urls import path
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
+from .bulk import bulk_for_lists
 
 if TYPE_CHECKING:
     from django.urls import URLPattern
@@ -53,3 +54,4 @@ urlpatterns: list[URLPattern] = [
         kwargs={"model": models.WireGuardPeer},
     ),
 ]
+urlpatterns += bulk_for_lists(urlpatterns)
